@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Odoo-generated and local files
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local environments and secrets
+.env
+.env.*
+venv/
+.venv/

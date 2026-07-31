@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale.action_quotations_with_onboarding" model="ir.actions.act_window">
+        <field name="name">Estimates</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new estimate, the first step of a new sale!
+            </p>
+            <p>
+                Once the estimate is confirmed by the customer, it becomes a sales order.
+                You can then create an invoice and collect payment.
+            </p>
+        </field>
+    </record>
+
+    <record id="sale.action_quotations" model="ir.actions.act_window">
+        <field name="name">Estimates</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new estimate, the first step of a new sale!
+            </p>
+            <p>
+                Once the estimate is confirmed by the customer, it becomes a sales order.
+                You can then create an invoice and collect payment.
+            </p>
+        </field>
+    </record>
+
+    <record id="sale.menu_sale_quotations" model="ir.ui.menu">
+        <field name="name">Estimates</field>
+    </record>
+
+    <record id="sale.model_sale_order_action_quotation_sent" model="ir.actions.server">
+        <field name="name">Mark Estimate as Sent</field>
+    </record>
+
+    <record id="sale.action_report_saleorder" model="ir.actions.report">
+        <field name="name">Estimate / Order</field>
+        <field name="print_report_name">
+            (object.state in ('draft', 'sent') and 'Estimate - %s' % (object.name)) or 'Order - %s' % (object.name)
+        </field>
+    </record>
+
+    <record id="view_quotation_tree_estimate" model="ir.ui.view">
+        <field name="name">sale.order.list (estimates)</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="string">Estimates</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>
